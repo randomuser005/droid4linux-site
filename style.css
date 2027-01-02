@@ -62,7 +62,7 @@ nav a:hover, footer a:hover, summary:hover { color: var(--green) }
   border: 1px solid #c9f0da;
   border-radius: 30px;
 }
-.release span { border-radius: 50%; width: 7px; height: 7px; background: #10b663; box-shadow: 0 0 0 4px #11c36416 }
+.release::before { content: ""; border-radius: 50%; width: 7px; height: 7px; background: #10b663; box-shadow: 0 0 0 4px #11c36416 }
 .release svg { width: 15px; height: 15px; stroke-width: 2.3 }
 h1 { font-size: clamp(64px, 7.5vw, 112px); line-height: 1.08; font-weight: 770; letter-spacing: -.061em; margin: 18px 0 17px; padding-right: .055em; word-spacing: .012em }
 h1 em { font-style: normal; color: #0baa60; background: linear-gradient(110deg, #12bc61, #009c60); background-clip: text; -webkit-text-fill-color: transparent }
@@ -75,7 +75,7 @@ h1 em { font-style: normal; color: #0baa60; background: linear-gradient(110deg, 
 .screen { display: block; width: 100%; cursor: zoom-in; background: #1c2226; overflow: hidden; border-radius: 17px; border: 1px solid #ffffff52; box-shadow: 0 22px 60px -15px #021a14a3, 0 0 0 5px #ffffff40 }
 .chrome { height: 37px; padding: 0 14px; background: linear-gradient(#31393e, #282f34); justify-content: space-between; font-size: 13px; font-weight: 600; color: #e5eaed }
 .chrome svg { width: 16px; height: 16px }
-.display { display: block; aspect-ratio: 1220/710; background: #151b1f }
+.display { display: block; aspect-ratio: 1334/720; background: #151b1f }
 .display img { width: 100%; height: 100%; object-fit: contain }
 .circle { justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #ffffffd9; color: #162820; box-shadow: 0 3px 15px #09382d26 }
 .circle:hover { background: white }

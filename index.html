@@ -36,7 +36,7 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
-      <a class="release" href="https://github.com/randomuser005/droid4linux/releases/latest"><span></span>v0.2.2 disponível<svg><use href="#next"/></svg></a>
+      <a class="release" href="https://github.com/randomuser005/droid4linux/releases/latest"><span class="release-label" aria-live="polite">Última versão</span><svg><use href="#next"/></svg></a>
       <h1 id="title">Android no <em>Linux.</em></h1>
       <p>Rode seus apps e jogos Android no desktop Linux com aceleração de hardware via QEMU e KVM.</p>
       <div class="actions">
@@ -52,11 +52,14 @@
             <svg><use href="#expand"/></svg>
           </span>
           <span class="display">
-            <img src="assets/player.png" fetchpriority="high" alt="Tela inicial do Android 13 no player, com controles laterais">
-            <img src="assets/manager.png" loading="lazy" alt="Gerenciador com prévia do Android e configurações de hardware" hidden>
-            <img src="assets/mapping.png" loading="lazy" alt="Tecla H associada ao campo de busca do Android" hidden>
-            <img src="assets/power.png" loading="lazy" alt="Menu de energia e confirmação de desligamento forçado" hidden>
-            <img src="assets/installer.png" loading="lazy" alt="Instalador com opções de imagem e verificação do sistema" hidden>
+            <img src="assets/player.png" fetchpriority="high" data-label="Player Android" alt="Tela inicial do Android 13 no player, com controles laterais">
+            <img src="assets/manager.png" loading="lazy" data-label="Gerenciador de instâncias" alt="Gerenciador com duas instâncias e prévia do Android 13" hidden>
+            <img src="assets/hardware.png" loading="lazy" data-label="Configuração de hardware" alt="Ajustes de CPU, memória, gráficos e resolução dinâmica da instância" hidden>
+            <img src="assets/mapping.png" loading="lazy" data-label="Mapeamento de teclas" alt="Editor de controles com as teclas W, A, S e D no direcional virtual" hidden>
+            <img src="assets/linux-folders.png" loading="lazy" data-label="Pastas do Linux" alt="Gerenciador de arquivos do Android com pastas compartilhadas do Linux" hidden>
+            <img src="assets/houdini.png" loading="lazy" data-label="Intel Houdini" alt="Guia de configuração do tradutor ARM Intel Houdini" hidden>
+            <img src="assets/power.png" loading="lazy" data-label="Menu de energia" alt="Menu de energia e confirmação de desligamento forçado" hidden>
+            <img src="assets/installer.png" loading="lazy" data-label="Instalador" alt="Instalador com opções de imagem e verificação do sistema" hidden>
           </span>
         </button>
         <button class="next circle" aria-label="Próxima captura"><svg><use href="#next"/></svg></button>
@@ -75,7 +78,7 @@
         <article>
           <svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.1M9.5 9h.1M14 9h.1M18.5 9h.1M5 12h.1M9.5 12h.1M14 12h.1M18.5 12h.1M8 15h8"/></svg>
           <h3>Teclado e mouse</h3>
-          <p>Use <kbd>Ctrl + K</kbd> para associar uma tecla a um toque na tela. Capture o mouse com <kbd>Ctrl + Shift + M</kbd> em jogos compatíveis.</p>
+          <p>Abra um app e pressione <kbd>Ctrl + K</kbd> para mapear teclas, criar um direcional virtual e configurar o mouse para aquele app.</p>
         </article>
         <article>
           <svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg>
@@ -110,9 +113,9 @@
       </div>
       <dl>
         <dt>Sistema</dt><dd>Linux x86-64 com Intel VT-x ou AMD-V habilitado e permissão para ler e gravar em <code>/dev/kvm</code>.</dd>
-        <dt>CPU e RAM</dt><dd>Mínimo de 2 núcleos e 2 GiB de RAM por instância. Recomendamos 4 núcleos e 4 GiB se disponíveis.</dd>
+        <dt>CPU e RAM</dt><dd>Mínimo de 1 núcleo e 2 GiB de RAM por instância. Recomendamos 4 núcleos e 4 GiB se disponíveis.</dd>
         <dt>Espaço livre</dt><dd>Cerca de 3 GiB por ISO e 8 GiB de espaço de trabalho para a instalação de referência.</dd>
-        <dt>Software</dt><dd>Qt 6.8+, QEMU 9.2+ com KVM, SDL e VirGL, drivers gráficos e as ferramentas listadas no GitHub.</dd>
+        <dt>Software</dt><dd>QEMU 9.2+ com KVM, SDL e VirGL, drivers gráficos e as ferramentas listadas no GitHub. O instalador já inclui o Qt.</dd>
       </dl>
     </section>
     <section id="faq" class="wrap block columns">
@@ -120,7 +123,7 @@
       <div>
         <details><summary>Como manter meus apps e arquivos?</summary><p>Escolha <strong>Instalar Android</strong> no gerenciador antes de começar a usar seus apps. O modo Live descarta as alterações ao desligar ou reiniciar. A instalação posterior não recupera os dados da sessão Live.</p></details>
         <details><summary>O Android altera as partições do Linux?</summary><p>O droid4linux cria um disco virtual privado em formato QCOW2, sem formatar as partições do computador. O disco cresce conforme o uso, até o limite escolhido de 8 a 128 GiB.</p></details>
-        <details><summary>Funciona com Wayland?</summary><p>Sim. No Wayland nativo, o Android abre em uma janela SDL separada. Para exibir o Android dentro do player, use X11 ou XWayland.</p></details>
+        <details><summary>Funciona com Wayland?</summary><p>Sim, com XWayland. O player precisa de X11 ou XWayland para exibir a tela do Android na própria janela.</p></details>
         <details><summary>Todos os jogos e apps são compatíveis?</summary><p>A compatibilidade varia conforme o app, os drivers e a imagem instalada. O projeto foi testado com Bliss OS 16.9.7 FOSS e VirGL. O suporte a Vulkan é experimental.</p></details>
         <details><summary>Atualizar o droid4linux atualiza o Android?</summary><p>Não. As imagens de referência são versões arquivadas do Android 13. Use imagens de confiança e evite contas com dados sensíveis.</p></details>
         <details><summary>Como abrir o instalador sem FUSE?</summary><p>Na pasta do download, após dar permissão de execução, rode <code>./droid4linux-installer-x86_64.AppImage --appimage-extract-and-run</code>.</p></details>
